@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year 12 Economics · Ms Wilson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap">
+<style>
+/* Same design as the IGCSE Economics Hub: navy header, teal/orange binder, square tiles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1c22);--ink:light-dark(#1b2a33,#e6eff1);--mute:light-dark(#5c6e76,#9fb4ba);
+--teal:light-dark(#0f4c5c,#5fb3c4);--deep:#0f4c5c;--orange:#e36414;--card:light-dark(#eaf3f3,#13313a);--line:light-dark(#c9dadc,#24505c);--peach:light-dark(#fff1e6,#3a2516)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",Calibri,system-ui,sans-serif;overflow-x:clip}
+.top{background:#1d2f57;color:#fff;padding:18px max(5vw,16px) 12px}
+.brand{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}.brand img{height:64px;width:auto;flex:none;display:block}
+.brand .sub{margin:0;color:#fff;font-weight:700;font-size:19px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:44px;align-items:center}
+.hb{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;background:#2c4a80;color:#e4ebf7}
+.crumb{color:#dbe4f3;font-weight:600;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(28px,4.5vw,42px);line-height:1.08;margin:0 0 8px;color:var(--teal);text-wrap:balance}
+.spc{display:block;font-size:14px;font-weight:700;color:var(--orange);margin-bottom:2px;letter-spacing:.02em}
+.lead{margin:0 0 24px;color:var(--mute);max-width:66ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.tile{font:inherit;cursor:pointer;aspect-ratio:1/1;border:0;border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,76,92,.18)}
+.tile:focus-visible,.btn:focus-visible,.hb:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tile svg{width:56px;height:56px}.tile b{font-size:17px;line-height:1.2}.tile .spc{margin:0}.tile span.m{font-size:13px;color:var(--mute);font-weight:600}
+.tile.alt{background:var(--peach)}
+.sec{margin:26px 0 0}.sec h2{font-size:21px;color:var(--teal);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.sec h2 i{font-style:normal;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--orange);color:#fff}
+.empty{margin:0;color:var(--mute);font-size:15px;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--card) 8px 16px);border-radius:10px;padding:14px}
+.res{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.res b{color:var(--teal)}.res small{display:block;color:var(--mute);font-size:14px}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;background:var(--deep);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--orange)}.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--line)}.btn.on{background:var(--orange)}
+.btn:disabled{opacity:.5;cursor:default}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:var(--card)}
+.pg{flex:0 0 100%;scroll-snap-align:start;display:flex;justify-content:center;padding:12px;margin:0}
+.pg img{display:block;width:100%;max-width:min(100%,900px);height:auto;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.vc{color:var(--mute);font-weight:600}
+.src{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}.src-sme{background:#0f4c5c;color:#fff}.src-teacher{background:var(--line);color:var(--ink)}
+.qtext{background:var(--peach);border-radius:14px;padding:16px 20px;font-size:18px;font-weight:600;margin:0 0 12px}
+.extract{border:2px solid var(--ink);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.extract h2{margin:0 0 6px;font-size:15px}.extract p{margin:0 0 6px;font-size:17px;line-height:1.6}
+.tmr{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 0;margin-bottom:8px;border-bottom:2px solid var(--line)}
+.tmr>div{display:flex;align-items:baseline;gap:8px;margin-right:auto}.tlab{font-size:14px;color:var(--mute);font-weight:600}
+.tm{font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:var(--teal);font-variant-numeric:tabular-nums}
+.tmr.low .tm{color:var(--orange)}.tmr.over .tm{color:#c0392b}
+.pad{position:relative;height:clamp(360px,60vh,640px);border:2px solid var(--line);border-radius:14px;background:#fff repeating-linear-gradient(#fff 0 39px,#dbe7e9 39px 40px);touch-action:none;overflow:hidden;cursor:crosshair}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+textarea{width:100%;min-height:320px;font:inherit;font-size:16px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.result{margin-top:20px;border-radius:14px;border:2px solid var(--teal);padding:18px 20px}.result h3{margin:16px 0 6px;font-size:17px;color:var(--teal)}
+.model p{margin:0 0 8px}
+.tg{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tg-K{background:#2e6fd8}.tg-Ap{background:#1e8a5a}.tg-An{background:#d35a12}.tg-Ev{background:#7b3fa0}
+.cklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.cklist label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:12px 14px;cursor:pointer}
+.cklist input{width:22px;height:22px;flex:none;accent-color:var(--orange)}
+.bands p{margin:0 0 6px;font-size:15px}.bands b{color:var(--teal);display:inline-block;min-width:4em}
+.mkrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mkb{font:inherit;font-weight:700;font-size:17px;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.mkb.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;gap:4px;margin:4px 0 14px}
+.seg button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:transparent;color:var(--teal)}
+.seg button[aria-selected=true]{background:var(--deep);color:#fff}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px}.mon{margin:0;font-size:22px;color:var(--teal)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal>b{font-size:13px;color:var(--mute);text-align:center}
+.cd{min-height:90px;background:var(--card);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.cd.off{background:transparent}.cd.now{outline:2px solid var(--orange)}.cd.hol{background:#fff6b0;color:#1b2a33}
+.dn{font-size:13px;font-weight:700;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:600;line-height:1.3;padding:2px 6px;border-radius:6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.t-hol{background:#8a7a00}.t-lesson{background:#0f4c5c}.t-hw{background:#2a9d8f}.t-hwd{background:#1e6f66}.t-test{background:#b5179e}.t-term{background:#0f4c5c}.t-quiz{background:#2a9d8f}.t-mock{background:#4a78c8}.t-rp{background:#e36414}.t-ptc{background:#7b3fa0}.t-exam{background:#c0392b}.t-other{background:#5c6e76}
+.key{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+@media(max-width:600px){.cd{min-height:56px}.cd .chip{font-size:0;padding:0;height:6px;border-radius:3px}}
+.sowwrap{border:2px solid var(--line);border-radius:12px;max-height:75vh;overflow:auto}
+table.sow{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:14px}
+.sow th,.sow td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.sow thead th{position:sticky;top:0;z-index:2;background:#1f3b63;color:#fff}
+.sow tbody th{position:sticky;left:0;z-index:1;background:var(--bg);white-space:nowrap}
+.sow .c{text-align:center;white-space:nowrap}
+.sow tr.r-hol td,.sow tr.r-hol th{background:#fff176;color:#1b2a33}
+.sow tr.r-mock td,.sow tr.r-mock th{background:#4a78c8;color:#fff}
+.sow tr.r-now th{box-shadow:inset 5px 0 0 var(--orange)}
+.sow .ph{background:#fff176;color:#1b2a33;border-radius:4px;padding:0 4px;font-weight:600}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px}
+.dl li>div{flex:1}.dl small{display:block;color:var(--mute);font-size:14px}.dl .past{opacity:.6}
+.add{margin:16px 0;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+.add summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:36px;display:flex;align-items:center}
+.add form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:10px}
+.add label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}.add label.w{grid-column:1/-1}
+.add input,.add select{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.note{margin:20px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:400px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile svg{width:42px;height:42px}.tile b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><img src="logo.jpg" alt="Kings’ School Al Barsha"><p class="sub">Year 12 Economics · Ms Wilson</p></div>
+<nav class="nav" id="nav"></nav>
+</header>
+<main class="wrap" id="main"></main>
+<script src="lib/pdf.min.js"></script>
+<script src="data/content.js"></script>
+<script>
+(()=>{
+/* ---------- units: Edexcel A Level Economics A (9EC0). Add more units here later. ---------- */
+const U=[
+{c:'1.1',t:'Nature of economics',th:1,ic:'book',bk:['t1'],s:[['1.1.1','Economics as a social science'],['1.1.2','Positive and normative economic statements'],['1.1.3','The economic problem'],['1.1.4','Production possibility frontiers'],['1.1.5','Specialisation and the division of labour'],['1.1.6','Free market economies, mixed economy and command economy']]},
+{c:'1.2',t:'How markets work',th:1,ic:'mkt',bk:['p1','p2'],s:[['1.2.1','Rational decision making'],['1.2.2','Demand'],['1.2.3','Price, income and cross elasticities of demand'],['1.2.4','Supply'],['1.2.5','Elasticity of supply'],['1.2.6','Price determination'],['1.2.7','Price mechanism'],['1.2.8','Consumer and producer surplus'],['1.2.9','Indirect taxes and subsidies']]},
+{c:'1.3',t:'Market failure',th:1,ic:'fail',s:[['1.3.1','Types of market failure'],['1.3.2','Externalities'],['1.3.3','Public goods'],['1.3.4','Information gaps']]},
+{c:'1.4',t:'Government intervention',th:1,ic:'gov',s:[['1.4.1','Government intervention in markets'],['1.4.2','Government failure']]}
+];
+const ic={
+book:'<path d="M28 12C20 6 10 6 4 8v38c6-2 16-2 24 4 8-6 18-6 24-4V8c-6-2-16-2-24 4z" fill="#0f4c5c"/><path d="M28 12v38" stroke="#fff" stroke-width="2"/><path d="M10 18h12M10 25h12M34 18h12M34 25h12" stroke="#9fd3cc" stroke-width="2.5" stroke-linecap="round"/>',
+spec:'<rect x="10" y="4" width="36" height="48" rx="4" fill="#0f4c5c"/><path d="M17 15h22M17 23h22M17 31h22M17 39h14" stroke="#9fd3cc" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="44" r="9" fill="#e36414"/><path d="M38 44l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none"/>',
+fail:'<circle cx="28" cy="28" r="20" fill="#0f4c5c"/><path d="M18 18l20 20M38 18L18 38" stroke="#e36414" stroke-width="5" stroke-linecap="round"/>',
+gov:'<path d="M6 22L28 8l22 14z" fill="#0f4c5c"/><rect x="10" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="25" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="40" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="6" y="44" width="44" height="6" rx="2" fill="#0f4c5c"/>',
+mkt:'<path d="M8 8v40h40" stroke="#0f4c5c" stroke-width="4" fill="none"/><path d="M12 14l32 30" stroke="#2a9d8f" stroke-width="4"/><path d="M12 44l32-30" stroke="#e36414" stroke-width="4"/>',
+cal:'<rect x="6" y="10" width="44" height="40" rx="5" fill="#0f4c5c"/><rect x="6" y="10" width="44" height="10" rx="5" fill="#e36414"/><g fill="#9fd3cc"><rect x="12" y="26" width="8" height="7" rx="1"/><rect x="24" y="26" width="8" height="7" rx="1"/><rect x="36" y="26" width="8" height="7" rx="1"/><rect x="12" y="37" width="8" height="7" rx="1"/><rect x="24" y="37" width="8" height="7" rx="1"/></g>',
+exam:'<rect x="10" y="6" width="36" height="44" rx="4" fill="#2a9d8f"/><path d="M18 16h20M18 24h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 36l6 6 12-14" stroke="#e36414" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+hw:'<rect x="8" y="6" width="36" height="44" rx="4" fill="#0f4c5c"/><path d="M15 17h22M15 25h22M15 33h14" stroke="#9fd3cc" stroke-width="3" stroke-linecap="round"/><path d="M34 46l16-16 4 4-16 16-6 2z" fill="#e36414"/>',
+pages:'<rect x="12" y="4" width="32" height="42" rx="3" fill="#9fd3cc"/><rect x="8" y="10" width="32" height="42" rx="3" fill="#0f4c5c"/><path d="M14 20h20M14 28h20M14 36h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+};
+/* Year 12 content of the Edexcel A Level Economics A (9EC0) specification: codes and headings only */
+const SPEC_URL='https://qualifications.pearson.com/content/dam/pdf/A%20Level/Economics/2015/specification-and-sample-assessment-materials/A_Level_Econ_A_Spec.pdf';
+const SPEC_PAGE='https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/economics-a-2015.html';
+const SPEC=[
+{th:'Theme 1: Introduction to markets and market failure',u:[
+ ['1.1','Nature of economics',[['1.1.1','Economics as a social science'],['1.1.2','Positive and normative economic statements'],['1.1.3','The economic problem'],['1.1.4','Production possibility frontiers'],['1.1.5','Specialisation and the division of labour'],['1.1.6','Free market economies, mixed economy and command economy']]],
+ ['1.2','How markets work',null],['1.3','Market failure',null],['1.4','Government intervention',null]]},
+{th:'Theme 2: The UK economy – performance and policies',u:[
+ ['2.1','Measures of economic performance',[['2.1.1','Economic growth'],['2.1.2','Inflation'],['2.1.3','Employment and unemployment'],['2.1.4','Balance of payments']]],
+ ['2.2','Aggregate demand (AD)',[['2.2.1','The characteristics of AD'],['2.2.2','Consumption (C)'],['2.2.3','Investment (I)'],['2.2.4','Government expenditure (G)'],['2.2.5','Net trade (X–M)']]],
+ ['2.3','Aggregate supply (AS)',[['2.3.1','The characteristics of AS'],['2.3.2','Short-run AS'],['2.3.3','Long-run AS']]],
+ ['2.4','National income',[['2.4.1','National income'],['2.4.2','Injections and withdrawals'],['2.4.3','Equilibrium levels of real national output'],['2.4.4','The multiplier']]],
+ ['2.5','Economic growth',[['2.5.1','Causes of growth'],['2.5.2','Output gaps'],['2.5.3','Trade (business) cycle'],['2.5.4','The impact of economic growth']]],
+ ['2.6','Macroeconomic objectives and policies',[['2.6.1','Possible macroeconomic objectives'],['2.6.2','Demand-side policies'],['2.6.3','Supply-side policies'],['2.6.4','Conflicts and trade-offs between objectives and policies']]]]}
+];
+const svg=k=>`<svg viewBox="0 0 56 56" aria-hidden="true">${ic[k]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C=Object.assign({decks:{},booklets:{},lessons:{},questions:[],sow:{},hwplan:[]},window.Y12||{});
+const SUB={};U.forEach(u=>u.s.forEach(([c,t])=>SUB[c]={c,t,u}));
+const qFor=c=>C.questions.filter(q=>q.sp===c);
+const hwFor=c=>qFor(c).find(q=>q.hw);
+/* timings: 1.2 minutes per mark (Homework booklet), rounded up */
+const TIME={2:3,5:6,6:8,8:10,10:12,12:15,15:18,25:30};
+const mins=m=>TIME[m]||Math.ceil(m*1.2);
+const bookOf=n=>n<=43?'p1':'p2';
+const bid=p=>p===1?'p1':p===2?'p2':p;
+const partName=p=>{const k=bid(p);return k==='p1'?'Part 1':k==='p2'?'Part 2':(C.booklets[k]||{}).t||k};
+const pgText=(a,b)=>a===b?'p '+a:'pp '+a+'–'+b;
+/* ---------- dates: Kings' Al Barsha 2026–27 ---------- */
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const TERMS=[['Term 1','2026-09-02','2026-12-11'],['Term 2','2027-01-04','2027-04-02'],['Term 3','2027-04-12','2027-07-02']];
+const HOLS=[['October half term','2026-10-12','2026-10-16'],['National Day','2026-12-02','2026-12-04'],['Winter break','2026-12-12','2027-01-03'],['Eid Al Fitr (expected)','2027-03-08','2027-03-12'],['Spring break','2027-04-03','2027-04-11'],['Eid Al Adha','2027-05-17','2027-05-18']];
+const inR=(d,a,b)=>d>=D(a)&&d<=D(b);
+const holOf=d=>HOLS.find(h=>inR(d,h[1],h[2]));
+const termOf=d=>TERMS.find(t=>inR(d,t[1],t[2]));
+const fmt=(d,o={day:'numeric',month:'short'})=>d.toLocaleDateString('en-GB',o);
+const nice=s=>fmt(D(s),{weekday:'short',day:'numeric',month:'short'});
+/* ---------- assessments: data/assessments.json; teacher edits saved on this device ---------- */
+const TYPES={test:'Topic test',quiz:'Pop quiz',mock:'Mock',rp:'RP window',ptc:'PTC',exam:'Exam',other:'Other'};
+const TEACHER=/[?&]teacher\b/.test(location.search)||!/github\.io$/.test(location.hostname);
+const LS='y12econ-assess';
+let A=[];
+const saveA=()=>{try{localStorage.setItem(LS,JSON.stringify(A))}catch(e){}};
+const evOn=d=>{const k=iso(d);return A.filter(a=>k>=a.d&&k<=(a.e||a.d))};
+/* ---------- shell ---------- */
+const M=document.getElementById('main'),N=document.getElementById('nav');
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+let timer=null,gen=0;
+function nav(crumb){N.innerHTML=crumb==null?'':`<button class="hb" data-go="">⌂ Home</button><span class="crumb">${esc(crumb)}</span>`}
+const enc=h=>h.replace(/\//g,'--').replace(/\./g,'_'),dec=h=>h.replace(/_/g,'.').split('--');
+function go(h){location.hash=h?'#'+enc(h):'#home'}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
+function route(){
+ clearInterval(timer);gen++;scrollTo(0,0);
+ const raw=decodeURIComponent(location.hash.slice(1));const [a,b,c]=raw==='home'?[]:dec(raw);
+ if(!a)return home();
+ if(a==='u'&&U.find(u=>u.c===b)){const u=U.find(x=>x.c===b);if(c==='booklet')return booklet(u);if(c==='hw')return hwList(u);return unit(u)}
+ if(a==='s'&&SUB[b])return sub(SUB[b]);
+ if(a==='deck'&&C.decks[b])return viewer('deck',b,c);
+ if(a==='book'&&C.booklets[b])return viewer('book',b,c);
+ if(a==='q'){const q=C.questions.find(x=>x.id===b);if(q)return question(q)}
+ if(a==='hw'){const q=C.questions.find(x=>x.id===b);if(q)return hwPage(q)}
+ if(a==='cal')return cal(b);
+ if(a==='ass')return ass();
+ if(a==='spec')return spec();
+ home();
+}
+const back=(h,t)=>`<p class="row" style="margin-top:22px"><button class="btn ghost" data-go="${h}">← ${esc(t)}</button></p>`;
+function home(){
+ nav(null);document.title='Year 12 Economics · Ms Wilson';
+ M.innerHTML=`<h1>Year 12 Economics</h1><p class="lead">Edexcel A Level Economics A (9EC0). Tap a unit to open its lessons, booklet pages, homework and exam practice.</p>
+ <div class="tiles">${U.map(u=>`<button class="tile" data-go="u/${u.c}">${svg(u.ic)}<span class="spc">${u.c}</span><b>${esc(u.t)}</b><span class="m">${u.s.length} spec points</span></button>`).join('')}
+ <button class="tile alt" data-go="spec">${svg('spec')}<b>Specification</b><span class="m">Edexcel A (9EC0)</span></button>
+ <button class="tile alt" data-go="ass">${svg('exam')}<b>Assessments</b><span class="m">Tests, mocks, RPs, PTCs</span></button>
+ <button class="tile alt" data-go="cal">${svg('cal')}<b>Calendar</b><span class="m">Month and scheme of work</span></button></div>`;
+}
+function unit(u){
+ nav(`${u.c} ${u.t}`);
+ M.innerHTML=`<span class="spc">${u.c}</span><h1>${esc(u.t)}</h1><p class="lead">Theme ${u.th} · choose a spec point.</p>
+ <div class="tiles">${u.s.map(([c,t])=>{const d=(C.lessons[c]||[]).filter(l=>l.deck).length,n=qFor(c).length;return `<button class="tile" data-go="s/${c}"><span class="spc">${c}</span><b>${esc(t)}</b><span class="m">${d||n?[d?d+' deck'+(d>1?'s':''):'',n?n+' question'+(n>1?'s':''):''].filter(Boolean).join(' · '):'Coming soon'}</span></button>`}).join('')}
+ <button class="tile alt" data-go="u/${u.c}/booklet">${svg('pages')}<span class="spc">${u.c}</span><b>Whole booklet</b><span class="m">${u.bk?(u.bk.length>1?'Parts 1 and 2':esc(C.booklets[u.bk[0]].t)):'Coming soon'}</span></button>
+ <button class="tile alt" data-go="u/${u.c}/hw">${svg('hw')}<span class="spc">${u.c}</span><b>Homework</b><span class="m">Every homework</span></button></div>`;
+}
+function booklet(u){
+ nav(`${u.c} · Whole booklet`);
+ if(!u.bk){M.innerHTML=`<span class="spc">${u.c}</span><h1>Whole booklet</h1><p class="empty">The ${esc(u.t)} booklet hasn’t been added yet.</p>`+back('u/'+u.c,u.c+' '+u.t);return}
+ M.innerHTML=`<span class="spc">${u.c}</span><h1>Whole booklet</h1><p class="lead">The student booklet for ${esc(u.t)}, page by page.</p>`+
+ u.bk.map(k=>{const b=C.booklets[k];return `<div class="res"><div><b>${esc(b.t)}</b><small>${pgText(b.first,b.last)}</small></div><div class="row"><button class="btn" data-go="book/${k}/${b.first}-${b.last}">Open</button><a class="btn ghost" href="${esc(b.pdf)}" target="_blank" rel="noopener">Open PDF</a></div></div>`}).join('')+back('u/'+u.c,u.c+' '+u.t);
+}
+function hwList(u){
+ nav(`${u.c} · Homework`);
+ M.innerHTML=`<span class="spc">${u.c}</span><h1>Homework</h1><p class="lead">One homework per spec point, written in your Homework booklet.</p>`+u.s.map(([c,t])=>{const q=hwFor(c);return `<div class="res"><div><b>${c} ${esc(t)}</b><small>${q?`Homework ${q.hwNo}: ${esc(q.name)} · ${q.marks} marks · set ${nice(q.set)}, due ${nice(q.due)}`:'No homework for this spec point yet'}</small></div>${q?`<button class="btn o" data-go="hw/${q.id}">Open</button>`:''}</div>`}).join('')+back('u/'+u.c,u.c+' '+u.t);
+}
+const srcTag=q=>`<span class="src src-sme">${esc(q.src)}</span>`;
+function sub(s){
+ nav(`${s.c} ${s.t}`);
+ const ls=C.lessons[s.c]||[],hw=hwFor(s.c),qs=qFor(s.c).filter(q=>!q.hw);
+ const seen=new Set(),decks=ls.filter(l=>l.deck&&!seen.has(l.deck)&&seen.add(l.deck));
+ const deckRows=decks.map(l=>{const d=C.decks[l.deck];return `<div class="res"><div><b>${esc(d.t)}</b><small>${d.n} slides</small></div><div class="row"><button class="btn" data-go="deck/${l.deck}">View slides</button><a class="btn ghost" href="${esc(d.pdf)}" target="_blank" rel="noopener">Open PDF</a></div></div>`}).join('');
+ const bookRows=ls.filter(l=>l.from).map(l=>`<div class="res"><div><b>${esc(l.t)}</b><small>${esc(partName(l.part))}${typeof l.part==='number'?' booklet':''} · ${pgText(l.from,l.to)}</small></div><button class="btn" data-go="book/${bid(l.part)}/${l.from}-${l.to}">Open pages</button></div>`).join('');
+ const none=w=>`<p class="empty">No ${w} for ${s.c} yet.</p>`;
+ M.innerHTML=`<span class="spc">${s.c}</span><h1>${esc(s.t)}</h1><p class="lead">${s.u.c} ${esc(s.u.t)}</p>
+ <div class="sec"><h2>1 · Slides</h2>${deckRows||none('slides')}</div>
+ <div class="sec"><h2>2 · Booklet pages</h2>${bookRows||none('booklet pages')}</div>
+ <div class="sec"><h2>3 · Homework</h2>${hw?`<div class="res"><div>${srcTag(hw)}<b>Homework ${hw.hwNo}: ${esc(hw.name)}</b> · ${hw.marks} marks<small>Set ${nice(hw.set)} · due ${nice(hw.due)} · Homework booklet ${pgText(hw.hwPages[0],hw.hwPages[1])}</small></div><button class="btn o" data-go="hw/${hw.id}">Open</button></div>`:none('homework')}</div>
+ <div class="sec"><h2>4 · Exam practice ${qs.length?`<i>${qs.length}</i>`:''}</h2>${qs.map(q=>`<div class="res"><div>${srcTag(q)}<b>${esc(q.name)}</b> · ${q.marks} marks · ${mins(q.marks)} min<small>${esc(q.q)}</small></div><button class="btn o" data-go="q/${q.id}">Start</button></div>`).join('')||none('exam practice')}</div>`+back('u/'+s.u.c,s.u.c+' '+s.u.t);
+}
+function hwPage(q){
+ nav(`${q.sp} · Homework ${q.hwNo}`);
+ const d=q.data[0];
+ M.innerHTML=`<span class="spc">${q.sp} ${esc(SUB[q.sp].t)}</span><h1 style="font-size:clamp(24px,3.5vw,34px)">Homework ${q.hwNo}: ${esc(q.name)}</h1>
+ <p>${srcTag(q)}</p><p class="qtext">${esc(q.q)} <span style="color:var(--mute);white-space:nowrap">(${q.marks})</span></p>
+ ${q.amended?`<p><b>${esc(q.amended)}</b></p>`:''}
+ <div class="res"><div><b>Set ${nice(q.set)} · due ${nice(q.due)}</b><small>Write it in your Homework booklet, ${pgText(q.hwPages[0],q.hwPages[1])}: plan, answer, then mark it with the grid.</small></div><button class="btn" data-go="book/hw/${q.hwPages[0]}-${q.hwPages[1]}">Open homework pages</button></div>
+ <div class="res"><div><b>Data</b><small>${esc((q.hwData||'').replace(/^Data:\s*/,''))}</small></div><button class="btn" data-go="book/${bid(d.part)}/${d.from}-${d.to}">Open data pages</button></div>
+ <div class="row" style="margin:14px 0"><button class="btn o" id="scb">Scaffold</button><button class="btn ghost" data-go="q/${q.id}">Practise it timed (${mins(q.marks)} min)</button></div>
+ <div id="sc" hidden class="extract" style="border-color:var(--line)"><h2>Plan (from your Homework booklet)</h2>${(q.scaffold||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`+back('s/'+q.sp,q.sp+' '+SUB[q.sp].t);
+ document.getElementById('scb').onclick=()=>{const x=document.getElementById('sc');x.hidden=!x.hidden};
+}
+/* ---------- PDF rendering (pdf.js); each deck/booklet is one PDF file ---------- */
+const PDFS={};
+function pdf(url){if(!window.pdfjsLib)return Promise.reject(new Error('viewer missing'));pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';return PDFS[url]||(PDFS[url]=pdfjsLib.getDocument({url,disableAutoFetch:true}).promise.catch(e=>{delete PDFS[url];throw e}))}
+/* booklet page number → PDF page (any extra pages, e.g. a cover, are assumed to be at the front) */
+async function pdfIndex(b,n){const doc=await pdf(b.pdf);const off=doc.numPages-(b.last-b.first+1);return Math.min(doc.numPages,Math.max(1,n-b.first+1+Math.max(0,off)))}
+async function drawPage(url,i,canvas,width){const doc=await pdf(url),pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),dpr=Math.min(2,devicePixelRatio||1),sc=width/v0.width,v=pg.getViewport({scale:sc*dpr});canvas.width=v.width;canvas.height=v.height;canvas.style.width='100%';canvas.style.maxWidth=width+'px';await pg.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise}
+async function viewer(kind,id,range){
+ const my=gen,o=kind==='deck'?C.decks[id]:C.booklets[id];
+ let f,l;
+ if(kind==='deck'){[f,l]=(range||'').split('-').map(Number);f=f||1;if(!l){l=o.n;try{l=(await pdf(o.pdf)).numPages}catch(e){}if(my!==gen)return}}
+ else{[f,l]=(range||'').split('-').map(Number);f=f||o.first;l=l||o.last}
+ const labs=[];for(let p=f;p<=l;p++)labs.push(p);
+ nav(o.t);document.title=o.t;
+ M.innerHTML=`<h1 style="font-size:clamp(24px,3.5vw,34px)">${esc(o.t)}</h1><p class="lead">${kind==='deck'?l+' slides':pgText(f,l)}</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn ghost" onclick="history.back()">← Back</button><a class="btn ghost" href="${esc(o.pdf)}" target="_blank" rel="noopener">Open PDF</a></div>
+ <div class="strip" id="strip" tabindex="0" aria-label="Pages">${labs.map(p=>`<figure class="pg"><canvas aria-label="${kind==='deck'?'Slide':'Page'} ${p}"></canvas></figure>`).join('')}</div>
+ <p class="vc" id="vload">Loading…</p><div class="vbar"><button class="btn ghost" id="vp">← Previous</button><span class="vc" id="vc"></span><button class="btn" id="vn">Next →</button></div>`;
+ const st=document.getElementById('strip'),cv=[...st.querySelectorAll('canvas')],done=new Set(),vc=document.getElementById('vc');
+ let idx=0;
+ const render=async i=>{if(i<0||i>=cv.length||done.has(i))return;done.add(i);try{const n=kind==='deck'?labs[i]:await pdfIndex(o,labs[i]);if(my!==gen)return;await drawPage(o.pdf,n,cv[i],Math.min(900,st.clientWidth-24));const ld=document.getElementById('vload');if(ld)ld.remove()}catch(e){done.delete(i);const ld=document.getElementById('vload');if(ld){ld.className='vc';ld.textContent='These pages could not load. Check your connection and try again.'}}};
+ const upd=()=>{idx=Math.max(0,Math.min(cv.length-1,Math.round(st.scrollLeft/st.clientWidth)));vc.textContent=`${kind==='deck'?'Slide':'Page'} ${labs[idx]} · ${idx+1} of ${cv.length}`;document.getElementById('vp').disabled=idx===0;document.getElementById('vn').disabled=idx===cv.length-1;render(idx);render(idx+1)};
+ const goTo=k=>st.scrollTo({left:Math.max(0,Math.min(cv.length-1,k))*st.clientWidth,behavior:'smooth'});
+ st.addEventListener('scroll',()=>{clearTimeout(st._t);st._t=setTimeout(upd,60)});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(idx+1)}if(e.key==='ArrowLeft'){e.preventDefault();goTo(idx-1)}});
+ document.getElementById('vp').onclick=()=>goTo(idx-1);document.getElementById('vn').onclick=()=>goTo(idx+1);
+ upd();
+}
+/* ---------- exam question: timer, extract, pen or typing, self-marking (no AI) ---------- */
+function question(q){
+ const s=SUB[q.sp];nav(`${q.sp} · ${q.hw?'Homework '+q.hwNo:'Exam practice'}`);
+ const my=gen;let left=mins(q.marks)*60,run=true;
+ M.innerHTML=`<span class="spc">${q.sp} ${esc(s.t)}</span><h1 style="font-size:clamp(24px,3.5vw,34px)">${esc(q.name)} · ${q.marks} marks</h1>
+ <div class="tmr" id="tmr"><div><span class="tlab">Time left</span><span class="tm" id="tm"></span><span class="tlab">of ${mins(q.marks)} min</span></div><button class="btn ghost" id="tp">Pause</button></div>
+ <p>${srcTag(q)}${q.amended?` <b>${esc(q.amended)}</b>`:''}</p>
+ ${q.data.length?`<div class="extract"><h2>Extract · ${esc(q.data.map(d=>partName(d.part)+(typeof d.part==='number'?' booklet ':' ')+pgText(d.from,d.to)).join(', '))}</h2><div id="ex"><p class="vc">Loading the extract…</p></div></div>`:q.dataNote?`<div class="extract"><h2>Extract</h2><p>${esc(q.dataNote)}</p></div>`:''}
+ <p class="qtext">${esc(q.q)} <span style="color:var(--mute);white-space:nowrap">(${q.marks})</span></p>
+ <div class="seg" role="tablist"><button aria-selected="true" data-m="pen">Pen</button><button aria-selected="false" data-m="type">Type</button></div>
+ <div id="ws"></div>
+ <div class="row" style="margin-top:14px"><button class="btn o" id="done">I’ve finished: show the model answer</button></div>
+ <div id="res"></div>`+back('s/'+q.sp,q.sp+' '+s.t);
+ /* extract: the data pages from the student booklet */
+ (async()=>{const ex=document.getElementById('ex');if(!ex)return;try{const cs=[];for(const d of q.data){const b=C.booklets[bid(d.part)];for(let p=d.from;p<=d.to;p++){const c=document.createElement('canvas');c.setAttribute('aria-label',`${partName(d.part)} booklet page ${p}`);c.style.display='block';c.style.margin='0 auto 10px';cs.push([b,p,c])}}
+  ex.innerHTML='';cs.forEach(([,,c])=>ex.appendChild(c));for(const [b,p,c] of cs){if(my!==gen)return;await drawPage(b.pdf,await pdfIndex(b,p),c,Math.min(820,ex.clientWidth))}}catch(e){ex.innerHTML=`<p>The extract couldn’t load here. Use your ${esc(q.data.map(d=>partName(d.part)+', '+pgText(d.from,d.to)).join(' and '))}.</p>`}})();
+ const tm=document.getElementById('tm'),tb=document.getElementById('tmr');
+ const tick=()=>{const a=Math.abs(left);tm.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');tb.className='tmr'+(left<0?' over':left<60?' low':'')};
+ tick();timer=setInterval(()=>{if(run){left--;tick()}},1000);
+ document.getElementById('tp').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Resume'};
+ const ws=document.getElementById('ws');let typed='',ink=null;
+ const pen=()=>{ws.innerHTML=`<div class="row" style="margin-bottom:8px"><button class="btn on" id="pp">Pen</button><button class="btn ghost" id="pe">Eraser</button><button class="btn ghost" id="pc">Clear</button></div><div class="pad"><canvas id="cv"></canvas></div>`;
+  const cv=document.getElementById('cv'),x=cv.getContext('2d'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';
+  if(ink){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=ink}
+  let er=false,dn=false;const P=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...P(e))};
+  cv.onpointermove=e=>{if(!dn)return;x.globalCompositeOperation=er?'destination-out':'source-over';x.lineWidth=er?22:2.4;x.strokeStyle='#1b2a33';x.lineTo(...P(e));x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{dn=false;ink=cv.toDataURL()};
+  const pp=document.getElementById('pp'),pe=document.getElementById('pe');
+  pp.onclick=()=>{er=false;pp.className='btn on';pe.className='btn ghost'};pe.onclick=()=>{er=true;pe.className='btn on';pp.className='btn ghost'};
+  document.getElementById('pc').onclick=()=>{x.clearRect(0,0,cv.width,cv.height);ink=null}};
+ const typ=()=>{ws.innerHTML=`<textarea id="ta" aria-label="Your answer" placeholder="Type your answer here…">${esc(typed)}</textarea>`;document.getElementById('ta').oninput=e=>typed=e.target.value};
+ pen();
+ M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{M.querySelectorAll('.seg button').forEach(z=>z.setAttribute('aria-selected',z===b));b.dataset.m==='pen'?pen():typ()});
+ document.getElementById('done').onclick=e=>{
+  run=false;e.target.disabled=true;
+  const R=document.getElementById('res');
+  R.innerHTML=`<div class="result"><h3>Model answer: the points that earn marks</h3><div class="model">${q.model.map(m=>`<p><span class="tg tg-${esc(m[0])}">${esc(m[0])}</span>${esc(m[1])}</p>`).join('')}</div>
+  <p style="font-size:14px;color:var(--mute)"><span class="tg tg-K">K</span>Knowledge <span class="tg tg-Ap">Ap</span>Application <span class="tg tg-An">An</span>Analysis <span class="tg tg-Ev">Ev</span>Evaluation</p>
+  <h3>Check your answer</h3><ul class="cklist">${q.ticks.map(t=>`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul>
+  <h3>Mark bands</h3><div class="bands">${q.bands.map(b=>b[0]?`<p><b>${esc(b[0])}</b> ${esc(b[1])}</p>`:`<p style="margin-top:8px"><strong>${esc(b[1])}</strong></p>`).join('')}</div>
+  <h3>Your mark</h3><div class="mkrow">${Array.from({length:q.marks+1},(_,i)=>`<button class="mkb" data-k="${i}">${i}</button>`).join('')}</div><p id="mo" style="font-weight:700;color:var(--teal)"></p></div>`;
+  R.querySelectorAll('.mkb').forEach(b=>b.onclick=()=>{R.querySelectorAll('.mkb').forEach(z=>z.classList.toggle('on',z===b));document.getElementById('mo').textContent=`You gave yourself ${b.dataset.k} / ${q.marks}.`});
+  R.scrollIntoView({behavior:'smooth'});
+ };
+}
+/* ---------- calendar: month view + scheme of work ---------- */
+function weeks(){const out=[];let w=D('2026-08-31'),n=0;while(w<=D('2027-06-28')){const days=[0,1,2,3,4].map(i=>add(w,i));const t=days.map(termOf).find(Boolean);const allHol=days.every(d=>holOf(d)||!termOf(d));if(!allHol)n++;out.push({w,k:iso(w),t:t?t[0]:'',n:allHol?'':n,hol:allHol,days});w=add(w,7)}return out}
+function cal(view){
+ nav('Calendar');view=view||'month';document.title='Calendar · Year 12 Economics';
+ M.innerHTML=`<h1>Calendar</h1><div class="seg" role="tablist"><button aria-selected="${view==='month'}" data-go="cal/month">Month</button><button aria-selected="${view==='sow'}" data-go="cal/sow">Scheme of work</button></div><div id="cv"></div>`;
+ view==='sow'?sow():month();
+}
+let MON=new Date(Math.min(Math.max(TODAY,D('2026-09-01')),D('2027-06-30')));MON.setDate(1);
+function dayItems(dt){const k=iso(dt),out=[];const ho=holOf(dt);if(ho)out.push(['hol',ho[0]]);
+ TERMS.forEach(x=>{if(x[1]===k)out.push(['term',x[0]+' starts']);if(x[2]===k)out.push(['term',x[0]+' ends'])});
+ evOn(dt).forEach(a=>out.push([a.type,a.t]));
+ C.hwplan.forEach(h=>{if(h[0]===k)out.push(['hw','HW set: '+h[2]]);if(h[1]===k)out.push(['hwd','HW due'])});
+ if(!ho){const wk=iso(add(dt,-((dt.getDay()+6)%7))),s=C.sow[wk];if(s){if(dt.getDay()===2&&s.l1)out.push(['lesson',s.l1]);if(dt.getDay()===5&&s.l2)out.push(['lesson',s.l2])}}
+ return out}
+function month(){
+ const el=document.getElementById('cv'),y=MON.getFullYear(),m=MON.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+ let h='';for(let i=0;i<off;i++)h+='<div class="cd off"></div>';
+ for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),it=dayItems(dt);h+=`<div class="cd${holOf(dt)?' hol':''}${+dt===+TODAY?' now':''}"><span class="dn">${d}</span>${it.map(([c,t])=>`<span class="chip t-${c}" title="${esc(t)}">${esc(t)}</span>`).join('')}</div>`}
+ el.innerHTML=`<div class="calbar"><button class="btn ghost" id="mp" aria-label="Previous month">←</button><h2 class="mon">${fmt(MON,{month:'long',year:'numeric'})}</h2><button class="btn ghost" id="mn" aria-label="Next month">→</button></div>
+ <div class="key"><span class="chip t-lesson">Lesson</span><span class="chip t-hw">Homework set</span><span class="chip t-hwd">Homework due</span>${Object.entries(TYPES).map(([k,v])=>`<span class="chip t-${k}">${v}</span>`).join('')}<span class="chip t-hol">Holiday</span></div>
+ <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<b>${x}</b>`).join('')}${h}</div>`;
+ const lo=new Date(2026,7,1),hi=new Date(2027,6,1);
+ document.getElementById('mp').disabled=MON<=lo;document.getElementById('mn').disabled=MON>=hi;
+ document.getElementById('mp').onclick=()=>{MON=new Date(y,m-1,1);month()};document.getElementById('mn').onclick=()=>{MON=new Date(y,m+1,1);month()};
+}
+function sow(){
+ const el=document.getElementById('cv'),W=weeks();let nowK='';
+ const rows=W.map(x=>{if(TODAY>=x.w&&TODAY<=add(x.w,6))nowK=x.k;
+  const s=C.sow[x.k]||{},ev=A.filter(a=>a.d<=iso(add(x.w,4))&&(a.e||a.d)>=x.k);
+  const mock=ev.some(a=>a.type==='mock'||a.type==='exam');
+  const part=[...new Set(x.days.map(holOf).filter(Boolean).map(h=>h[0]))];
+  const notes=[x.hol?esc(part[0]||'Holiday'):'',...(x.hol?[]:part.map(p=>`<span class="ph">${esc(p)}</span>`)),esc(s.notes||'')].filter(Boolean).join(' ');
+  return `<tr id="w${x.k}" class="${x.hol?'r-hol':mock?'r-mock':''}${x.k===nowK?' r-now':''}"><th scope="row">${fmt(x.w,{day:'numeric',month:'short',year:'2-digit'})}</th><td class="c">${x.n}</td><td class="c">${x.t}</td><td>${ev.map(a=>esc(a.t)).join('; ')}</td><td>${esc(s.l1||'')}</td><td>${esc(s.l2||'')}</td><td>${notes}</td></tr>`}).join('');
+ el.innerHTML=`<p class="lead">Year 12 plan, 2026–27. Two lessons a week (Lesson 1 Tuesday, Lesson 2 Friday). Swipe sideways on a phone to see every column.</p>
+ <div class="row" style="margin-bottom:10px"><button class="btn o" id="jw">Jump to this week</button><span class="chip" style="background:#fff176;color:#1b2a33">Holiday</span><span class="chip t-mock">Mock / exam</span></div>
+ <div class="sowwrap" id="sw"><table class="sow"><thead><tr><th>Week starting</th><th>Week</th><th>Term</th><th>RP / assessment</th><th>Lesson 1 (Tue)</th><th>Lesson 2 (Fri)</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ document.getElementById('jw').onclick=()=>{const r=document.getElementById('w'+(nowK||(W.find(x=>x.w>TODAY)||W[0]).k)),sw=document.getElementById('sw');if(r)sw.scrollTo({top:r.offsetTop-sw.querySelector('thead').offsetHeight,behavior:'smooth'})};
+}
+/* ---------- specification ---------- */
+function spec(){
+ nav('Specification');document.title='Specification · Year 12 Economics';
+ const unitRows=([c,t,pts])=>{const app=U.find(u=>u.c===c),list=pts||(app?app.s:[]);
+  return `<div class="res" style="display:block"><div class="row" style="justify-content:space-between"><div><span class="spc">${c}</span><b>${esc(t)}</b></div>${app?`<button class="btn" data-go="u/${c}">Open in the app</button>`:'<small style="color:var(--mute)">Not in the app yet</small>'}</div>
+  <ul style="margin:8px 0 0;padding-left:0;list-style:none">${list.map(([k,h])=>`<li style="padding:3px 0">${app?`<a href="#" data-go="s/${k}" style="color:var(--teal);font-weight:700">${k}</a>`:`<b>${k}</b>`} ${esc(h)}</li>`).join('')}</ul></div>`};
+ M.innerHTML=`<h1>Specification</h1><p class="lead">Pearson Edexcel A Level Economics A (9EC0). Year 12 covers Themes 1 and 2; Themes 3 and 4 follow in Year 13. Here are the spec codes and headings; the full wording of each spec point is in Pearson’s specification.</p>
+ <div class="row" style="margin-bottom:18px"><a class="btn o" href="${SPEC_URL}" target="_blank" rel="noopener">Open the official specification (PDF)</a><a class="btn ghost" href="${SPEC_PAGE}" target="_blank" rel="noopener">Pearson course page</a></div>
+ <div class="sec"><h2>The exams (end of Year 13)</h2>
+ <ul class="dl"><li><span class="chip t-exam">Paper 1</span><div><b>Markets and business behaviour</b><small>Themes 1 and 3 · 2 hours · 100 marks · 35%</small></div></li>
+ <li><span class="chip t-exam">Paper 2</span><div><b>The national and global economy</b><small>Themes 2 and 4 · 2 hours · 100 marks · 35%</small></div></li>
+ <li><span class="chip t-exam">Paper 3</span><div><b>Microeconomics and macroeconomics</b><small>All four themes · 2 hours · 100 marks · 30%</small></div></li></ul></div>
+ ${SPEC.map(T=>`<div class="sec"><h2>${esc(T.th)}</h2>${T.u.map(unitRows).join('')}</div>`).join('')}`;
+}
+/* ---------- assessments ---------- */
+function ass(){
+ nav('Assessments');document.title='Assessments · Year 12 Economics';
+ const L=A.map((a,i)=>[a,i]).sort((x,y)=>x[0].d.localeCompare(y[0].d));
+ M.innerHTML=`<h1>Assessments</h1><p class="lead">Topic tests, pop quizzes, mocks, RP open and close dates, PTCs and exams.</p>
+ ${TEACHER?`<details class="add"><summary>+ Add a date</summary><form id="af"><label>Title<input name="t" required maxlength="120" placeholder="e.g. RP2 opens"></label><label>Type<select name="type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>Date<input type="date" name="d" required min="2026-08-31" max="2027-07-31"></label><label>End date (optional)<input type="date" name="e"></label><label class="w">Note (optional)<input name="n" maxlength="200"></label><button class="btn o">Add</button></form></details>`:''}
+ <ul class="dl">${L.map(([a,i])=>`<li class="${D(a.e||a.d)<TODAY?'past':''}"><span class="chip t-${TYPES[a.type]?a.type:'other'}">${TYPES[a.type]||'Other'}</span><div><b>${esc(a.t)}</b><small>${fmt(D(a.d),{weekday:'short',day:'numeric',month:'short',year:'numeric'})}${a.e&&a.e!==a.d?' – '+fmt(D(a.e),{weekday:'short',day:'numeric',month:'short'}):''}</small>${a.n?`<small>${esc(a.n)}</small>`:''}</div>${TEACHER?`<button class="btn ghost" data-del="${i}" aria-label="Delete ${esc(a.t)}">Delete</button>`:''}</li>`).join('')||'<li><div>No dates yet.</div></li>'}</ul>
+ ${TEACHER?`<p class="note">Teacher view: changes save on this device. To update the student site, <button class="btn ghost" id="ex">copy the dates</button> and paste them over <code>data/assessments.json</code> on GitHub.</p>`:''}`;
+ if(!TEACHER)return;
+ document.getElementById('af').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),o={t:String(f.get('t')).trim(),type:f.get('type'),d:f.get('d')};if(f.get('e')&&f.get('e')>o.d)o.e=f.get('e');if(f.get('n'))o.n=String(f.get('n')).trim();A.push(o);saveA();ass()};
+ M.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{A.splice(+b.dataset.del,1);saveA();ass()});
+ document.getElementById('ex').onclick=async e=>{try{await navigator.clipboard.writeText(JSON.stringify(A,null,1));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy failed'}};
+}
+/* always open on the home screen */
+addEventListener('hashchange',route);
+let saved=null;try{saved=TEACHER&&JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+fetch('data/assessments.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(j=>{A=Array.isArray(saved)?saved:(Array.isArray(j)?j:[])}).finally(()=>{if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search);route()});
+})();
+</script>
+</body>
+</html>
