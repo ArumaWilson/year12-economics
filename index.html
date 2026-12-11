@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Year 12 Economics · Ms Wilson</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1d2f57"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Y12 Econ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Year 12 Economics · Ms Wilson</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap">
 <style>
@@ -95,11 +96,83 @@ table.sow{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;f
 .note{margin:20px 0 0;font-size:14px;color:var(--mute)}
 @media(max-width:400px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile svg{width:42px;height:42px}.tile b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+/* shared hub kit */
+.back{all:unset;cursor:pointer;color:var(--teal);font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}.box{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}.box h2{margin:0 0 12px;font-size:20px;color:var(--teal);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.box h2 i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--card);color:var(--teal)}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.lk .btn{text-decoration:none}.qg{margin:16px 0 8px;font-size:17px;color:var(--teal)}.res{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:10px}.res b{display:block;color:var(--teal)}.res small{color:var(--mute);font-size:14px}.nav:empty{min-height:0;margin:0}.wkhw .ln{display:block}.dl li .rag{margin-top:6px}.res ul li .rag{margin:4px 0 2px}
+.ttlw{width:100%}
+.brand .eyebrow{color:#ffd96b;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:2px 0 4px}
+.brand .ttl{font-family:"Source Serif 4",Georgia,serif;color:#fff;font-size:clamp(28px,6vw,38px);font-weight:700;line-height:1.05;margin:0}
+.brand .who{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;color:#dbe4f3;font-size:15px;font-weight:600}
+.brand .who .dot{width:8px;height:8px;border-radius:50%;background:#ffd96b;display:inline-block}
+.cd.now{outline:2px solid var(--orange)}
+.now{margin:0 0 18px}
+.wkc h2 i{font-size:13px}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{padding:10px 0;border-bottom:1px solid #eef0f5}
+.wk li b{display:block;margin:2px 0 6px}
+.ln{font-size:12px;font-weight:700;color:#8a5a00;text-transform:uppercase;letter-spacing:.04em}
+.wkhw{padding-top:10px}
+.wkmsg{font-size:16px;margin:4px 0}
+.wkoff{background:#fff8d6;color:#8a5a00;font-weight:700;font-size:13px;padding:6px 10px;border-radius:8px;margin:0 0 6px}
+#missd{font:inherit;padding:8px 10px;border:1px solid #c9cfdb;border-radius:8px;margin-bottom:8px}
+#nowline{display:inline-block;margin-top:10px;white-space:normal!important;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px;padding:5px 10px;border-radius:14px;max-width:100%}
+#nowline b{color:#ffd96b}
+#nowline span{opacity:.85;margin-left:4px;text-decoration:underline}
+.srch{margin:0 0 16px}
+#srch{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #c9cfdb;border-radius:10px}
+#sres .res{margin-top:6px}
+#nowline em{font-style:normal;font-weight:800;color:#ff8f8f}
+.ragli{display:flex;flex-direction:row-reverse;align-items:center;gap:8px}
+.ragli>a,.ragli>.nl{flex:1}
+.rag{display:flex;gap:3px;flex-shrink:0}
+.rag button{font:inherit;font-size:11px;border:1px solid #d5dae4;background:#fff;color:#667;border-radius:6px;padding:3px 6px;cursor:pointer}
+.rag .rgr.on,.ragsum .rgr{background:#fde2e1;color:#b42318;border-color:#f5b5b0}
+.rag .rga.on,.ragsum .rga{background:#fff3d1;color:#8a5a00;border-color:#f0d58a}
+.rag .rgg.on,.ragsum .rgg{background:#dcf5e3;color:#16683a;border-color:#a6dfb9}
+.ragsum span{display:inline-block;font-size:13px;padding:3px 8px;border-radius:999px;margin:0 4px 4px 0;border:1px solid #e1e5ec}
+.ragsum .rgn{color:#667}
+.rnd{display:flex;gap:8px;flex-wrap:wrap}
+.rnd select{font:inherit;padding:8px;border:1px solid #c9cfdb;border-radius:8px}
+.savednote{background:#eef4ff;color:#1d2f57;padding:8px 12px;border-radius:8px;font-size:14px}
+.darkb{margin-left:8px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1}
+html.dark{filter:invert(1) hue-rotate(180deg);background:#fff}
+html.dark img,html.dark canvas,html.dark .pg,html.dark header.top{filter:invert(1) hue-rotate(180deg)}
+html.dark header.top img{filter:none}
+.bankrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.bank{display:block;background:#e9f1f2;border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+.bank b{display:block;font-size:16px}
+.bank small{color:#556}
+.kwbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.kwbar input[type=search]{flex:1;min-width:160px;font:inherit;padding:9px 12px;border:1px solid #c9cfdb;border-radius:8px}
+.kwbar select{font:inherit;padding:8px;border:1px solid #c9cfdb;border-radius:8px}
+.kwt{font-weight:700;white-space:nowrap}
+.kwg dl{margin:0}
+.kwi{padding:8px 0;border-bottom:1px solid #eef0f5;cursor:pointer}
+.kwi dt{font-weight:700}
+.kwi dd{margin:2px 0 0;color:#334}
+.kwpg{font-size:13px;font-weight:400;margin-left:6px}
+#kwl.test .kwi dd{display:none}
+#kwl.test .kwi.show dd{display:block}
+#kwl.test .kwi dt:after{content:' \2014 tap to check';font-weight:400;color:#99a;font-size:13px}
+#kwl.test .kwi.show dt:after{content:''}
+.dgc img{width:100%;height:auto;border-radius:8px;border:1px solid #eef0f5;background:#fff}
+.dgm{font-size:14px}
+.vpr{text-align:center;margin:8px 0 0}
+.hubsmode #nowline,.hubsmode #tabs{display:none}
+.hubsmode .who .dot{display:none}
+.hubsmode .who{font-size:0}
+.hubsmode .who #dark{font-size:16px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+a.tile{text-decoration:none;color:var(--ink)}
+.tile.alt{background:var(--card)}
+@media print{header,.top,#tabs,#nav,.nav,.back,.vbar,.vpr,.lead,#vload,footer{display:none!important}.strip{display:block!important;overflow:visible!important}.strip .pg{width:100%!important;page-break-after:always;margin:0}.strip .pg img,.strip canvas{width:100%;height:auto}html.dark{filter:none}}
+@media(max-width:600px){.wrap{padding:18px 14px}.tiles{gap:10px}.tile{aspect-ratio:auto;min-height:118px;padding:14px 10px;gap:6px;border-radius:14px}.tile svg{width:40px;height:40px}.tile b{font-size:15px}.tile span{font-size:12px}.lead{margin:0 0 14px}.srch{margin:0 0 12px}main>h1:first-child{font-size:30px;margin-bottom:4px}}
+header.top{padding-top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>
 <header class="top">
-<div class="brand"><img src="logo.jpg" alt="Kings’ School Al Barsha"><p class="sub">Year 12 Economics · Ms Wilson</p></div>
+<div class="brand"><div class="ttlw"><p class="eyebrow">Year 12 · Edexcel A Level 9EC0</p><p class="ttl">A Level Economics</p><p class="who"><span class="dot"></span>Ms Wilson <button id="dark" class="darkb" aria-label="Dark mode">🌙</button></p></div><a id="nowline" href="#now"></a></div>
 <nav class="nav" id="nav"></nav>
 </header>
 <main class="wrap" id="main"></main>
@@ -182,6 +255,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 function route(){
  clearInterval(timer);gen++;scrollTo(0,0);
  const raw=decodeURIComponent(location.hash.slice(1));const [a,b,c]=raw==='home'?[]:dec(raw);
+ if(KR(raw))return;
  if(!a)return home();
  if(a==='u'&&U.find(u=>u.c===b)){const u=U.find(x=>x.c===b);if(c==='booklet')return booklet(u);if(c==='hw')return hwList(u);return unit(u)}
  if(a==='s'&&SUB[b])return sub(SUB[b]);
@@ -386,6 +460,156 @@ function ass(){
 }
 /* always open on the home screen */
 addEventListener('hashchange',route);
+/* Year 12 key word bank: definitions taken from Ms Wilson's 1.1 and 1.2 slides and booklets */
+const KW12=[
+['1.1.6 Types of economy','Economic system','A network of organisations used to resolve the problem of what, how much, how and for whom to produce.','#s--1_1_6'],
+['1.1.6 Types of economy','Resource allocation','Deciding what to produce, how to produce it and for whom: how scarce resources are shared among competing uses.','#s--1_1_6'],
+['1.1.6 Types of economy','Free market economy','Resources are owned by private individuals and firms and allocated through the price mechanism, with little or no government intervention.','#s--1_1_6'],
+['1.1.6 Types of economy','Command economy','Resources are owned and allocated by the state, which decides what, how and for whom goods are produced.','#s--1_1_6'],
+['1.1.6 Types of economy','Mixed economy','Resources are owned and allocated by both private individuals and firms (through the market) and the government, as in the UK and the US.','#s--1_1_6'],
+['1.2.1 Rational decision making','Habitual behaviour','Consumers keep buying the same things out of habit, even when prices change.','#s--1_2_1'],
+['1.2.1 Rational decision making','Herd behaviour','Consumers copy what others do instead of making their own independent decision.','#s--1_2_1'],
+['1.2.1 Rational decision making','Bounded rationality','Economic agents do their best with the information available and their ability to analyse it.','#s--1_2_1'],
+['1.2.3 Elasticities of demand','Price elasticity of demand (PED)','The responsiveness of quantity demanded to a change in price: % change in quantity demanded ÷ % change in price.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Price inelastic demand','PED is less than 1: the % change in quantity demanded is smaller than the % change in price.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Unitary elastic demand','PED = 1: the % change in quantity demanded equals the % change in price, so total revenue does not change.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Cross elasticity of demand (XED)','% change in quantity demanded of good X ÷ % change in the price of good Y. Positive for substitutes, negative for complements.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Income elasticity of demand (YED)','% change in quantity demanded ÷ % change in income.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Normal good','A good with a positive YED: demand rises as income rises.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Luxury','A normal good with YED greater than +1: quantity demanded rises by a bigger % than income.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Necessity','A normal good with YED between 0 and +1: quantity demanded rises by a smaller % than income.','#s--1_2_3'],
+['1.2.3 Elasticities of demand','Inferior good','A good with a negative YED: demand falls as income rises.','#s--1_2_3'],
+['1.2.4 Supply','Supply','The quantity producers are willing and able to sell at each price over a given period of time.','#s--1_2_4'],
+['1.2.4 Supply','Extension of supply','A movement along the supply curve caused by a rise in the price of the good.','#s--1_2_4'],
+['1.2.5 Elasticity of supply','Price elasticity of supply (PES)','% change in quantity supplied ÷ % change in price. It is always positive because price and quantity supplied move in the same direction.','#s--1_2_5'],
+['1.2.7 Price determination','Excess supply','Quantity supplied is greater than quantity demanded at the current price.','#s--1_2_7'],
+['1.2.7 Price determination','Excess demand','Quantity demanded is greater than quantity supplied at the current price, so there is a shortage.','#s--1_2_7'],
+['1.2.7 Price mechanism','Price mechanism','The way changes in prices, caused by changes in demand and supply, allocate scarce resources. Adam Smith called it the “invisible hand”.','#s--1_2_7'],
+['1.2.7 Price mechanism','Signalling function','Price changes show where resources are wanted: a rising price signals scarcity.','#s--1_2_7'],
+['1.2.7 Price mechanism','Incentive function','A higher price means more profit, which encourages firms to supply more.','#s--1_2_7'],
+['1.2.7 Price mechanism','Rationing function','A rising price rations a scarce good to those willing and able to pay, so quantity demanded contracts.','#s--1_2_7'],
+['1.2.8 Consumer and producer surplus','Consumer surplus','The difference between what consumers are willing to pay and the price they actually pay: the area below demand and above the price.','#s--1_2_8'],
+['1.2.8 Consumer and producer surplus','Producer surplus','The difference between the price producers receive and the lowest price they would accept: the area above supply and below the price.','#s--1_2_8'],
+['1.2.9 Indirect taxes and subsidies','Specific tax','A fixed amount of tax per unit. The supply curve shifts up by the tax and S + tax is parallel to S.','#s--1_2_9'],
+['1.2.9 Indirect taxes and subsidies','Tax incidence','How the tax burden is shared between consumers and producers. The side of the market that is less elastic pays more.','#s--1_2_9'],
+['1.2.9 Indirect taxes and subsidies','Subsidy','A payment from the government to producers that lowers their costs, so supply shifts down (to the right).','#s--1_2_9']
+];
+
+/* Year 12 diagram bank: slides from Ms Wilson's lessons */
+const DG12=[["Price elasticity of demand: the five PED curves", "dgm/1.2.3-L2-PED-9.jpg", "Price (y) and quantity demanded (x)", "Showing elastic, inelastic, unitary, perfectly elastic and perfectly inelastic demand, and how PED affects revenue.", "#deck--123-L2--9-9", "1.2.3"], ["Cross elasticity of demand", "dgm/1.2.3-L3-XED-19.jpg", "Price of good Y (y) and quantity demanded of good X (x)", "Showing substitutes (upward slope) and complements (downward slope), strong and weak.", "#deck--123-L3--19-19", "1.2.3"], ["Extension and contraction of supply", "dgm/1.2.4-L1-supply-12.jpg", "Price (y) and quantity supplied (x)", "A movement along the supply curve caused by a change in the good’s own price.", "#deck--124-L1--12-12", "1.2.4"], ["Increase and decrease in supply", "dgm/1.2.4-L2-supply-shifts-8.jpg", "Price (y) and quantity (x)", "A shift of the whole supply curve caused by a non-price factor, such as costs, technology or a tax.", "#deck--124-L2--8-8", "1.2.4"], ["Price elasticity of supply: the PES curves", "dgm/1.2.5-L1-PES-14.jpg", "Price (y) and quantity supplied (x)", "Showing elastic, inelastic, unitary, perfectly elastic and perfectly inelastic supply.", "#deck--125-L1--14-14", "1.2.5"], ["The price mechanism: clearing excess demand", "dgm/1.2.8-1.2.7-double-lesson-58.jpg", "Price (y) and quantity (x)", "Demand rises, a shortage appears at the old price, the price rises and the market moves to a new equilibrium.", "#deck--128-127--58-58", "1.2.7"], ["Consumer and producer surplus", "dgm/1.2.8-1.2.7-double-lesson-10.jpg", "Price (y) and quantity (x)", "Consumer surplus is below demand and above the price; producer surplus is above supply and below the price.", "#deck--128-127--10-10", "1.2.8"], ["Demand rises: producer surplus grows", "dgm/1.2.8-1.2.7-double-lesson-22.jpg", "Price (y) and quantity (x)", "Showing how a shift in demand changes consumer and producer surplus.", "#deck--128-127--22-22", "1.2.8"], ["Indirect tax: incidence and elasticity", "dgm/1.2.9-L1-indirect-taxes-12.jpg", "Price (y) and quantity (x)", "Showing who pays more of a tax: the side of the market that is less elastic.", "#deck--129-L1--12-12", "1.2.9"], ["Showing a subsidy", "dgm/1.2.9-L2-subsidies-7.jpg", "Price (y) and quantity (x)", "Supply shifts down by the subsidy: the cost to the government and the gains to consumers and producers.", "#deck--129-L2--7-7", "1.2.9"], ["Subsidies and elasticity", "dgm/1.2.9-L2-subsidies-8.jpg", "Price (y) and quantity (x)", "Showing who gains most from a subsidy, depending on how elastic demand is.", "#deck--129-L2--8-8", "1.2.9"]];
+
+/* ---------- Year 12 adapter for the shared hub kit ---------- */
+const k12h=h=>'#'+enc(h);
+const k12code=lab=>{const m=String(lab).match(/^(\d\.\d\.\d)/);return m&&SUB[m[1]]?m[1]:null;};
+let K12N=null;
+const KA={p:'y12',name:'Year 12 Economics',main:()=>M,searchEg:'elasticity, supply, price mechanism',specHref:'#spec',tileAttr:'data-go',revisionBefore:'[data-go="spec"]',homeFoot:null,viewerBar:'.vbar',
+ KW:(typeof KW12!=='undefined'?KW12:[]),DG:(typeof DG12!=='undefined'?DG12:[]),
+ exams:[['2027-06-05','end of Year 12 exam']],
+ weeks:()=>weeks().map(x=>{const s=C.sow[x.k]||{};const hn=x.days.map(holOf).filter(Boolean).map(h=>h[0]);
+  const hp=(C.hwplan||[]).filter(h=>h[0]>=x.k&&h[0]<=iso(add(x.w,6))).map(h=>'Set '+kfmt(h[0])+', due '+kfmt(h[1])+': '+h[2]);
+  return {d:x.k,wk:x.n?'Week '+x.n:'',off:[...new Set(x.hol?[]:hn)].filter(h=>!(s.notes||'').includes(h)).concat(s.notes?[s.notes]:[]).join(' · '),msg:x.hol?'hol:'+(hn[0]||'Holiday'):null,
+   ls:x.hol?[]:[['Lesson 1',s.l1],['Lesson 2',s.l2],['Lesson 3',s.l3]],hw:hp.map(kesc).join('<br>')};}),
+ links:(lab,r,i)=>{const c=k12code(lab);if(!c)return '';
+  if(!K12N){K12N=new Map();const n={};Object.keys(C.sow).sort().forEach(k=>['l1','l2','l3'].forEach((f,j)=>{const cc=k12code(C.sow[k][f]);if(cc){n[cc]=(n[cc]||0)+1;K12N.set(k+'|'+j,n[cc]);}}));}
+  const seen=new Set(),dks=(C.lessons[c]||[]).filter(l=>l.deck&&!seen.has(l.deck)&&seen.add(l.deck)),n=K12N.get(r.d+'|'+i)||1,dk=dks[n-1]||dks[0];
+  return (dk?'<a class="btn o sm" href="'+k12h('deck/'+dk.deck)+'">Slides</a>':'')+'<a class="btn ghost sm" href="'+k12h('s/'+c)+'">Open topic</a>';},
+ index:()=>Object.values(SUB).map(s=>({h:k12h('s/'+s.c),t:s.c+' '+s.t,s:'Topic',x:s.u.t}))
+  .concat(C.questions.map(q=>({h:k12h('q/'+q.id),t:q.name,s:q.hw?'Homework '+q.hwNo+' · '+q.marks+' marks':q.marks+'-mark question',x:q.q})))
+  .concat(Object.keys(C.decks).map(k=>({h:k12h('deck/'+k),t:C.decks[k].t,s:'Slides',x:''}))),
+ qs:()=>C.questions.map(q=>({h:k12h('q/'+q.id),t:q.name+': '+q.q,m:q.marks,a:q.sp.slice(0,3),src:q.src})),
+ areas:U.map(u=>[u.c,u.c+' '+u.t]),
+ allCodes:()=>[...new Set([...M.querySelectorAll('.rag')].map(r=>r.dataset.rid))],
+ isHome:()=>!location.hash||location.hash==='#home',
+ isSpec:()=>location.hash==='#spec',
+ specMarks:m=>[...m.querySelectorAll('.res ul li')].map(li=>{const a=li.querySelector('[data-go^="s/"]'),b=li.querySelector('b');const c=a?a.dataset.go.slice(2):b?b.textContent.trim():null;return c?[li,c]:null;}).filter(Boolean),
+ qKey:()=>{const h=decodeURIComponent(location.hash.slice(1));const p=dec(h);return p[0]==='q'&&C.questions.some(q=>q.id===p[1])?p[1]:null;},
+ qInfo:k=>{const q=C.questions.find(q=>q.id===k);return {t:q.name+' ('+q.sp+')',m:q.marks};},
+ typeOn:t=>{const b=M.querySelector('[data-m="type"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click();const ta=document.getElementById('ta');if(ta){ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));}},
+ homeFix:m=>m.querySelectorAll('.tile').forEach(t=>{const c=t.querySelector('.spc'),b=t.querySelector('b');if(c&&b){b.textContent=c.textContent+' '+b.textContent;c.remove();}}),
+ onKit:l=>nav(l)
+};
+
+/* ---------- shared hub kit (same features as the Year 11 hub) ---------- */
+const KLS={get(k,d){try{const v=localStorage.getItem(KA.p+'-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(KA.p+'-'+k,JSON.stringify(v))}catch(e){}}};
+const kesc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const kiso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const kfmt=v=>{const d=new Date(v+'T12:00:00');return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];};
+const KM=()=>KA.main();
+/* this week */
+let _KW=null;const KWK=()=>_KW||(_KW=KA.weeks());
+function kRowFor(dt){let r=null;for(const x of KWK()){if(x.d<=dt)r=x;else break;}return r;}
+function kWeekText(r){if(r.msg){const p=r.msg.split(':');return p.slice(1).join(':')||r.msg;}return [...new Set(r.ls.map(l=>l[1]).filter(Boolean))].join(' · ');}
+function nowLine(){const el=document.getElementById('nowline');if(!el)return;const td=kiso(new Date()),r=kRowFor(td);
+ const ex=KA.exams.find(e=>td<=e[0]);const dd=ex?Math.round((new Date(ex[0]+'T00:00:00')-new Date(td+'T00:00:00'))/864e5):null;
+ if(!r&&!ex){el.hidden=true;return;}
+ el.innerHTML='<b>This week:</b> '+kesc(r?kWeekText(r):'No lessons')+' <span>Lessons ›</span>'+(ex?' <em>· '+(dd===0?ex[1]+' is today: good luck!':dd+' days to '+ex[1])+'</em>':'');}
+function kWeekCard(r,label){if(!r)return '';let body;
+ if(r.msg){const p=r.msg.split(':'),k=p[0],t=p.slice(1).join(':');body='<p class="wkmsg">'+({hol:'🏖️ ',mock:'📝 ',exam:'🎓 '}[k]||'')+kesc(t||r.msg)+'</p>';}
+ else body='<ul class="wk">'+r.ls.map((l,i)=>l[1]?'<li><span class="ln">'+kesc(l[0])+'</span><b>'+kesc(l[1])+'</b><span class="lk">'+KA.links(l[1],r,i)+'</span></li>':'').join('')+'</ul>'+(r.hw?'<div class="wkhw"><span class="ln">Homework</span>'+r.hw+'</div>':'');
+ return '<section class="box wkc"><h2>'+label+' <i>Week beginning '+kfmt(r.d)+(r.wk?' · '+kesc(r.wk):'')+'</i></h2>'+(r.off?'<p class="wkoff">'+kesc(r.off)+'</p>':'')+body+'</section>';}
+function kNowView(){const W=KWK(),t=kiso(new Date()),r=kRowFor(t),i=r?W.indexOf(r):-1;
+ const hasL=x=>!x.msg&&x.ls.some(l=>l[1]);
+ const prev=i>0?W.slice(0,i).reverse().find(hasL):null,next=(!r||!hasL(r))?W.slice(i+1).find(hasL):null;
+ KM().innerHTML='<button class="back" id="kback">← Home</button><h1>Lessons</h1><p class="lead">What we are doing this week, what you missed and what is coming next. Each lesson links to its slides and topic.</p><div class="now">'+(r?kWeekCard(r,'This week'):'')+(next?kWeekCard(next,'Next lessons'):'')+(prev?kWeekCard(prev,'Last week'):'')+
+ '<section class="box wkc"><h2>Missed a lesson? <i>Pick the date you were away</i></h2><input type="date" id="missd" min="'+(W[0]||{}).d+'" max="'+(W[W.length-1]||{}).d+'"><div id="missout"></div></section></div>';}
+/* progress ticks */
+let KRAG=KLS.get('rag',{});
+const ragW=id=>'<span class="rag" data-rid="'+kesc(id)+'" data-kit>'+[['r','Not yet'],['a','Nearly'],['g','Got it']].map(([c,l])=>'<button class="rg'+c+(KRAG[id]===c?' on':'')+'" data-rc="'+c+'" title="'+l+'">'+l+'</button>').join('')+'</span>';
+const ragSum=()=>{const all=KA.allCodes();const n=k=>all.filter(i=>KRAG[i]===k).length;return '<span class="rgg on">'+n('g')+' got it</span> <span class="rga on">'+n('a')+' nearly</span> <span class="rgr on">'+n('r')+' not yet</span> <span class="rgn">'+(all.length-n('g')-n('a')-n('r'))+' not rated</span>';};
+/* questions, search, saved answers */
+function kRandom(m,a){const pool=KA.qs().filter(q=>(!m||String(q.m)===m)&&(!a||q.a===a));return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;}
+const kMarks=()=>[...new Set(KA.qs().map(q=>q.m))].sort((a,b)=>a-b);
+const rndBox=()=>'<section class="box"><h2>🎲 Random exam question <i>Practise little and often</i></h2><div class="rnd"><select id="rM"><option value="">Any marks</option>'+kMarks().map(m=>'<option>'+m+'</option>').join('')+'</select><select id="rA"><option value="">Any topic</option>'+KA.areas.map(([v,l])=>'<option value="'+v+'">'+kesc(l)+'</option>').join('')+'</select><button class="btn o" id="rGo">Give me a question</button></div><p class="empty" id="rMsg" hidden>No questions match. Try another choice.</p></section>';
+let KSI=null;const kIndex=()=>KSI||(KSI=KA.index().concat(KA.KW.map(([tp,t,d,l])=>({h:'#keywords',t:t,s:'Key word',x:t+' '+d}))));
+function doSearch(v){const out=document.getElementById('sres');if(!out)return;const w=v.toLowerCase().split(/\s+/).filter(x=>x.length>1);if(!w.length){out.innerHTML='';return;}
+ const r=kIndex().map(i=>{const x=(i.x||'').toLowerCase()+' '+i.t.toLowerCase(),t=i.t.toLowerCase();if(!w.every(z=>x.includes(z)))return null;return [i,w.filter(z=>t.includes(z)).length+(i.s==='Topic'?1:0)];}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ out.innerHTML=r.length?r.map(([i])=>'<a class="res" href="'+i.h+'"><b>'+kesc(i.t)+'</b><small>'+kesc(i.s)+'</small></a>').join(''):'<p class="empty">Nothing found. Try another word.</p>';}
+function savedList(){const a=KLS.get('ans',{}),ks=Object.keys(a).filter(k=>a[k].t&&a[k].t.trim());if(!ks.length)return '';ks.sort((x,y)=>a[y].at-a[x].at);
+ return '<section class="box"><h2>My saved answers <i>On this device only</i></h2>'+ks.map(k=>'<a class="res" href="'+kesc(a[k].h)+'"><b>'+kesc(a[k].ti)+'</b><small>'+a[k].m+' marks · saved '+new Date(a[k].at).toLocaleDateString()+'</small></a>').join('')+'</section>';}
+/* revision page, key words, diagrams */
+function kRevView(){const qs=KA.qs(),by={};qs.forEach(q=>{(by[q.a]=by[q.a]||[]).push(q);});
+ KM().innerHTML='<button class="back" id="kback">← Home</button><h1>Revision and practice questions</h1><p class="lead">Everything for revision in one place: key words, diagrams and every exam question on this site, sorted by topic. Each question is timed, with a model answer to check yourself against.</p>'+rndBox()+
+ '<div class="bankrow">'+(KA.KW.length?'<a class="bank" href="#keywords"><b>🔤 Key word bank</b><small>'+KA.KW.length+' definitions · Test me mode</small></a>':'')+(KA.DG.length?'<a class="bank" href="#diagrams"><b>📈 Diagram bank</b><small>'+KA.DG.length+' diagrams · where to find each</small></a>':'')+'<a class="bank" href="'+KA.specHref+'"><b>✅ Check my progress</b><small>Not yet · Nearly · Got it, on the specification</small></a></div>'+
+ '<section class="box"><h2>Practice questions <i>'+qs.length+' questions</i></h2>'+KA.areas.filter(([v])=>by[v]).map(([v,l])=>'<h3 class="qg">'+kesc(l)+'</h3>'+by[v].map(q=>'<a class="res" href="'+q.h+'"><b>'+kesc(q.t)+'</b><small>'+q.m+' marks'+(q.src?' · '+kesc(q.src):'')+'</small></a>').join('')).join('')+'</section>'+savedList();}
+function kwView(){const groups=[];KA.KW.forEach(([tp,t,d,l])=>{let g=groups.find(x=>x[0]===tp);if(!g)groups.push(g=[tp,l,[]]);g[2].push([t,d]);});
+ KM().innerHTML='<button class="back" id="kback">← Back</button><h1>Key word bank</h1><p class="lead">'+KA.KW.length+' definitions from your lessons. Learn them word for word for the definition questions. Turn on <b>Test me</b> to hide the definitions, then tap a word to check.</p>'+
+ '<div class="kwbar"><input id="kwq" type="search" placeholder="Find a word…" autocomplete="off"><label class="kwt"><input type="checkbox" id="kwtest"> Test me</label></div>'+
+ '<div id="kwl">'+groups.map(([tp,l,items])=>'<section class="box kwg"><h2>'+kesc(tp)+(l?' <a class="kwpg" href="'+l+'">open topic</a>':'')+'</h2><dl>'+items.map(([t,d])=>'<div class="kwi" data-s="'+kesc((t+' '+d).toLowerCase())+'"><dt>'+kesc(t)+'</dt><dd>'+kesc(d)+'</dd></div>').join('')+'</dl></section>').join('')+'</div>';}
+function dgView(){KM().innerHTML='<button class="back" id="kback">← Back</button><h1>Diagram bank</h1><p class="lead">The diagrams you need, from your lessons. Label both axes, every curve and the equilibrium, and show the change with an arrow. Tap “See it in the lesson” to open the slide.</p>'+
+ KA.DG.map(([t,img,ax,use,l,sp])=>'<section class="box dgc"><h2>'+kesc(t)+(sp?' <i>'+kesc(sp)+'</i>':'')+'</h2>'+(img?'<img src="'+img+'" alt="'+kesc(t)+'" loading="lazy">':'')+'<p class="dgm"><b>Axes:</b> '+kesc(ax)+'<br><b>Use it for:</b> '+kesc(use)+'</p>'+(l?'<a class="btn o sm" href="'+l+'">See it in the lesson →</a>':'')+'</section>').join('');}
+/* routes owned by the kit: returns true when handled */
+function KR(h){const v={now:[kNowView,'Lessons'],revision:[kRevView,'Revision'],keywords:[kwView,'Key word bank'],diagrams:[dgView,'Diagram bank']}[h];if(!v)return false;
+ if(KA.onKit)KA.onKit(v[1]);v[0]();document.title=v[1]+' · '+KA.name;scrollTo(0,0);return true;}
+/* decorate pages the site draws: home, specification, practice, viewer */
+function kDecorate(){const m=KM();if(!m||m.querySelector('[data-kd]'))return;const mk=document.createElement('i');mk.dataset.kd=1;mk.hidden=true;m.appendChild(mk);
+ if(KA.isHome()){const h1=m.querySelector('h1'),ld=m.querySelector('.lead');if(h1)h1.textContent='Welcome';if(ld)ld.textContent='Everything for the course in one place. Search, or choose a section.';
+  const tl=m.querySelector('.tiles');if(tl){const d=document.createElement('div');d.className='srch';d.innerHTML='<input id="srch" type="search" placeholder="🔍 Search: '+KA.searchEg+'" autocomplete="off"><div id="sres"></div>';tl.before(d);
+   const a=document.createElement('a');a.className='tile';a.href='#revision';a.setAttribute(KA.tileAttr,'revision');a.innerHTML='<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 12 C20 6 10 6 4 8 V46 C10 44 20 44 28 50 C36 44 46 44 52 46 V8 C46 6 36 6 28 12z" fill="#0f4c5c"/><path d="M28 12 V50" stroke="#fff" stroke-width="2"/><path d="M10 18h12M10 25h12M34 18h12M34 25h12" stroke="#9fd3cc" stroke-width="2.5" stroke-linecap="round"/></svg><b>Revision and practice questions</b><span>Key words, diagrams, every question</span>';
+   const ref=KA.revisionBefore?tl.querySelector(KA.revisionBefore):null;ref?ref.before(a):tl.appendChild(a);}
+  const ft=m.querySelector(KA.homeFoot||'.nothing');if(ft)ft.remove();if(KA.homeFix)KA.homeFix(m);}
+ if(KA.isSpec()){const marks=KA.specMarks(m);marks.forEach(([el,code])=>{if(el.querySelector('.rag'))return;el.insertAdjacentHTML('beforeend',ragW(code));});
+  const h1=m.querySelector('.lead')||m.querySelector('h1');if(h1&&marks.length)h1.insertAdjacentHTML('afterend','<section class="box" data-kit><h2>My progress <i>Tap Not yet, Nearly or Got it for each spec point</i></h2><p class="ragsum" id="ragsum">'+ragSum()+'</p></section>');}
+ const k=KA.qKey&&KA.qKey(),ta=document.getElementById('ta');
+ if(k){const a=KLS.get('ans',{});if(a[k]&&a[k].t){KA.typeOn(a[k].t);const t2=document.getElementById('ta');if(t2){const n=document.createElement('p');n.className='savednote';n.textContent='Your typed answer from '+new Date(a[k].at).toLocaleDateString()+' has been loaded. It is saved on this device only.';t2.before(n);}}}
+ const vb=m.querySelector(KA.viewerBar||'.vbar');if(vb&&!m.querySelector('#vprint'))vb.insertAdjacentHTML('afterend','<p class="vpr"><button class="btn ghost sm" id="vprint">🖨️ Print these pages</button></p>');}
+document.addEventListener('input',e=>{if(e.target.id==='srch')doSearch(e.target.value);
+ if(e.target.id==='ta'&&e.isTrusted){const k=KA.qKey&&KA.qKey();if(k){const a=KLS.get('ans',{}),i=KA.qInfo(k);a[k]={t:e.target.value,at:Date.now(),ti:i.t,m:i.m,h:'#'+location.hash.slice(1)};KLS.set('ans',a);}}
+ if(e.target.id==='kwq'){const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.kwg').forEach(g=>{let any=false;g.querySelectorAll('.kwi').forEach(i=>{const ok=!q||i.dataset.s.includes(q);i.hidden=!ok;any=any||ok;});g.hidden=!any;});}});
+document.addEventListener('change',e=>{if(e.target.id==='missd'){const r=kRowFor(e.target.value);document.getElementById('missout').innerHTML=r?kWeekCard(r,'That week'):'<p class="empty">Choose a date in the school year.</p>';}
+ if(e.target.id==='kwtest'){document.getElementById('kwl').classList.toggle('test',e.target.checked);document.querySelectorAll('.kwi.show').forEach(x=>x.classList.remove('show'));}});
+document.addEventListener('click',e=>{const t=e.target;
+ const b=t.closest('[data-rc]');if(b){e.preventDefault();e.stopPropagation();const w=b.closest('.rag'),id=w.dataset.rid;KRAG[id]=KRAG[id]===b.dataset.rc?undefined:b.dataset.rc;if(!KRAG[id])delete KRAG[id];KLS.set('rag',KRAG);w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',KRAG[id]===x.dataset.rc));const c=document.getElementById('ragsum');if(c)c.innerHTML=ragSum();return;}
+ if(t.id==='rGo'){const q=kRandom(document.getElementById('rM').value,document.getElementById('rA').value);if(q)location.hash=q.h.slice(1);else document.getElementById('rMsg').hidden=false;}
+ if(t.id==='kback'){location.hash=/keywords|diagrams/.test(location.hash)?'revision':'home';}
+ const kw=t.closest('.kwi');if(kw&&document.getElementById('kwl'))kw.classList.toggle('show');
+ if(t.closest('#dark')){const on=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',on);KLS.set('dark',on?1:0);}
+ if(t.id==='vprint')window.print();},true);
+if(KLS.get('dark',0))document.documentElement.classList.add('dark');
+new MutationObserver(()=>{try{kDecorate()}catch(err){console.error(err)}}).observe(KM(),{childList:true});
+window.addEventListener('hashchange',()=>{try{nowLine()}catch(e){}});try{nowLine()}catch(e){}
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- end of shared hub kit ---------- */
+
 let saved=null;try{saved=TEACHER&&JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
 fetch('data/assessments.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(j=>{A=Array.isArray(saved)?saved:(Array.isArray(j)?j:[])}).finally(()=>{if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search);route()});
 })();
